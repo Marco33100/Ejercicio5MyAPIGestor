@@ -50,7 +50,7 @@ El build Docker omite la ejecución de pruebas porque las pruebas de integració
 
 ## Pruebas y cobertura
 
-Resultado conservado de Jenkins **CompilarAPIJava21 #8**, verificado el **28 de octubre de 2026**: **SUCCESS**. 77 pruebas aprobadas; 114/114 métodos, 296/296 líneas y 44/44 ramas cubiertos al 100 %. No hubo fallos, errores ni omisiones. Estas evidencias corresponden a esa revisión y no implican que se haya ejecutado una compilación nueva al editar este README.
+Jenkins **CompilarAPIJava21 #11**, ejecutado el **29 de noviembre de 2026** sobre el commit `908e91c`: **SUCCESS**. 77 pruebas aprobadas; 114/114 métodos, 296/296 líneas y 44/44 ramas cubiertos al 100 %. No hubo fallos, errores ni omisiones. Semgrep analizó 51 archivos con 0 hallazgos y un aviso de análisis parcial en `mvnw`. La ejecución usó en Jenkins el script con la exclusión de `evidencias/`, que se subió después en el commit `00cf6f6`. Consulta los [reportes de esta ejecución](evidencias/2026-11-29/ORIGEN.txt). Estas evidencias corresponden a esa revisión y no implican que se haya ejecutado una compilación nueva al editar este README.
 
 Las pruebas comprueban controladores, contratos HTTP y JSON, entradas nulas, IDs de altas, borrados, conservación del rol y arranque real con MySQL de CI. Las 18 entradas HTTP señaladas se sustituyeron por DTO y los cinco controladores reciben sus repositorios mediante constructor.
 
@@ -62,7 +62,7 @@ Consulta el [detalle de cobertura](docs/cobertura-100.md).
 
 Configura las herramientas `JDK21` con ruta `/opt/java/openjdk` y `Maven3` con versión 3.9.11. Crea el trabajo **CompilarAPIJava21**, selecciona **Pipeline script** y pega el [Jenkinsfile](Jenkinsfile) completo. Activa **Use Groovy Sandbox**. El pipeline descarga `main`, muestra el POM y las versiones y ejecuta `clean verify` con `steps { dir('.') { sh ... } }`.
 
-El trabajo obtiene `DB_USER` y `DB_PASSWORD` de la credencial `mysql-ci`; utiliza `dbgestor_ci` en `mysql-java21-ci:3306`. Jenkins y MySQL comparten la red `jenkins-java21-ci`. Publica JUnit y Coverage, envía SonarQube con la clave `Ejercicio5MyAPIGestor` y archiva `reportes/semgrep.json`. Requiere la instalación `SonarServer` con su token y Semgrep 1.181.0 instalado en el agente.
+El trabajo obtiene `DB_USER` y `DB_PASSWORD` de la credencial `mysql-ci`; utiliza `dbgestor_ci` en `mysql-java21-ci:3306`. Jenkins y MySQL comparten la red `jenkins-java21-ci`. Publica JUnit y Coverage, envía SonarQube con la clave `Ejercicio5MyAPIGestor` y archiva `reportes/semgrep.json`. El escaneo excluye `evidencias/`, que solo contiene reportes conservados. Requiere la instalación `SonarServer` con su token y Semgrep 1.181.0 instalado en el agente.
 
 Consulta la [configuración de Jenkins y MySQL](docs/jenkins-java21.md). El [tercer pipeline de MySQL](database/Jenkinsfile), descrito en [su guía](docs/jenkins-mysql.md), valida el esquema con seis reglas SQL y ejecuta 21 pruebas en `dbgestor_pipeline_ci`. La ejecución #1 terminó en SUCCESS, con 21 pruebas aprobadas; su cobertura no se expresa como JaCoCo Java.
 
@@ -81,6 +81,19 @@ El POM utiliza Java 21 y declara explícitamente Sonar Maven Plugin **5.5.0.6356
 
 
 ## Evidencias de pruebas y análisis
+
+### Ejecución #11 (29 de noviembre de 2026)
+
+| Evidencia | Archivo |
+| --- | --- |
+| Pruebas: 77 aprobadas | [Resumen por suite](evidencias/2026-11-29/pruebas.json) y [JUnit XML](evidencias/2026-11-29/junit-build11.xml) |
+| Cobertura JaCoCo | [XML](evidencias/2026-11-29/jacoco/jacoco.xml) y [HTML](evidencias/2026-11-29/jacoco/index.html) |
+| Semgrep después de la corrección | [0 hallazgos](evidencias/2026-11-29/semgrep-build11.json) |
+| Semgrep antes (ejecución #10) | [55 hallazgos, todos en reportes de `evidencias/`](evidencias/2026-11-29/semgrep-build10-antes.json) |
+| Consola de Jenkins | [Salida de la ejecución](evidencias/2026-11-29/consola-build11.txt) |
+| Procedencia | [ORIGEN.txt](evidencias/2026-11-29/ORIGEN.txt) |
+
+Lo que sigue es el **historial de la ejecución #8 y del pipeline MySQL**, de octubre y principios de noviembre.
 
 La captura compartida el **6 de noviembre de 2026** muestra el resultado conservado de **CompilarAPIJava21 #8**: **100 %**, con 114/114 métodos, 296/296 líneas y 44/44 ramas. Los archivos adjuntos corresponden a la ejecución del **28 de octubre**, no a una compilación nueva.
 
