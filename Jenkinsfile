@@ -112,6 +112,7 @@ pipeline {
         stage('Security Scan (SAST) - Semgrep') {
             steps {
                 dir('.') {
+                    // Se excluyen los reportes generados que se conservan como evidencia.
                     sh '''
                         mkdir -p reportes
                         rm -f reportes/semgrep.json
@@ -119,6 +120,7 @@ pipeline {
                             --config=auto \
                             --json \
                             --output=reportes/semgrep.json \
+                            --exclude='evidencias' \
                             .
                     '''
                 }
