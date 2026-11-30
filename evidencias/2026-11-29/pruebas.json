@@ -1,0 +1,71 @@
+{
+  "trabajo": "CompilarAPIJava21",
+  "ejecucion": 11,
+  "total": {
+    "pruebas": 77,
+    "fallidas": 0,
+    "omitidas": 0
+  },
+  "suites": [
+    {
+      "suite": "com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests",
+      "pruebas": 1,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.Ejercicio5MyApiGestorMainTest",
+      "pruebas": 1,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.AsignacionesControllerTest",
+      "pruebas": 7,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.ComentariosControllerTest",
+      "pruebas": 9,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.ContratoJsonApiTest",
+      "pruebas": 10,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest",
+      "pruebas": 5,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.ProyectosControllerTest",
+      "pruebas": 7,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest",
+      "pruebas": 19,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.TareasControllerTest",
+      "pruebas": 9,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.gestor.controller.UsuarioControllerTest",
+      "pruebas": 9,
+      "fallidas": 0,
+      "omitidas": 0
+    }
+  ]
+}

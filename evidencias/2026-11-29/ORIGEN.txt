@@ -1,0 +1,12 @@
+Evidencias de Jenkins, trabajo CompilarAPIJava21. Exportadas el 29/11/2026.
+
+Ejecucion #11 (29/11/2026): SUCCESS, commit 908e91c1f4ce5a81afc72eb6eb394240fc37b412.
+77 pruebas, 0 fallidas, 0 omitidas. Cobertura: 296/296 lineas, 44/44 ramas, 114/114 metodos.
+Se ejecuto con la exclusion de evidencias/ pegada en Jenkins; ese cambio se subio despues (commit 00cf6f6).
+
+consola-build11.txt        Consola de Jenkins (se quitaron las anotaciones ocultas de formato).
+junit-build11.xml          Resultado JUnit guardado por Jenkins.
+pruebas.json               Resumen por suite generado a partir de junit-build11.xml.
+jacoco/                    Reporte JaCoCo del espacio de trabajo (HTML, XML y CSV).
+semgrep-build11.json       Semgrep de la ejecucion #11: 0 hallazgos y un aviso de analisis parcial en mvnw.
+semgrep-build10-antes.json Semgrep de la ejecucion #10: 55 hallazgos, todos en evidencias/.

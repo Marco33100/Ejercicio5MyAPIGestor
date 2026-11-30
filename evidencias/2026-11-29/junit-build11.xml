@@ -1,0 +1,1322 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<result plugin="junit@1442.vb_b_a_467df2767">
+  <suites>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests.xml</file>
+      <name>com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests</name>
+      <duration>6.568</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>6.568</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.1</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests</className>
+          <testName>contextLoads</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>01:35:01.342 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+01:35:01.361 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+01:35:
+...[truncated 10180 chars]...
+is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30 01:35:07.496  INFO 1301 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path &apos;/actuator&apos;
+2026-11-30 01:35:07.533  INFO 1301 --- [           main] .g.Ejercicio5MyApiGestorApplicationTests : Started Ejercicio5MyApiGestorApplicationTests in 5.648 seconds (JVM running for 7.364)
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.Ejercicio5MyApiGestorMainTest.xml</file>
+      <name>com.mx.cbtis.gestor.Ejercicio5MyApiGestorMainTest</name>
+      <duration>0.548</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.548</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.547</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.Ejercicio5MyApiGestorMainTest</className>
+          <testName>mainArrancaLaApiConSusControladoresYSePuedeCerrar</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>
+  .   ____          _            __ _ _
+ /\\ / ___&apos;_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | &apos;_ | &apos;_| | &apos;_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  &apos;  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.17)
+
+2026-11-30 01:35:08.901  INFO 1301 --- [           main] c.m.c.g.Ejercicio5MyApiGestorApplication : Starting Ejercicio5MyApiGestorApplication using Java 21.0.12.1 on 4fdda96a8f16 with PID 1301 (started by j
+...[truncated 1651 chars]...
+MyApiGestorApplication in 0.521 seconds (JVM running for 9.213)
+2026-11-30 01:35:09.388  INFO 1301 --- [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit &apos;default&apos;
+2026-11-30 01:35:09.389  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-11-30 01:35:09.406  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.AsignacionesControllerTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</name>
+      <duration>0.024</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.024</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>buscarAsignacionInexistenteDevuelveAsignacionVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.005</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>actualizarAsignacionGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>eliminarAsignacionBorraYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>listarAsignacionesDevuelveLosRegistrosEncontrados</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>agregarAsignacionGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>buscarAsignacionExistenteDevuelveAsignacionEncontrada</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.AsignacionesControllerTest</className>
+          <testName>listarAsignacionesSinRegistrosDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.ComentariosControllerTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.ComentariosControllerTest</name>
+      <duration>0.253</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.253</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.204</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>tareaSinComentariosDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.005</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>obtenerComentariosDeTareaDevuelveSusComentarios</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.007</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>actualizarComentarioGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>buscarComentarioExistenteDevuelveComentarioEncontrado</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.006</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>eliminarComentarioBorraYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>listarComentariosSinRegistrosDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>listarComentariosDevuelveLosRegistrosEncontrados</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>buscarComentarioInexistenteDevuelveComentarioVacio</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.004</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ComentariosControllerTest</className>
+          <testName>agregarComentarioGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.ContratoJsonApiTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</name>
+      <duration>0.132</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.132</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.019</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>actualizarComentarioConservaTextoAutorTareaYFecha</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.607  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.607  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.608  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>buscarAsignacionDevuelveReferenciasYFecha</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.625  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.625  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.625  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>actualizarUsuarioConservaLosDatosDelPerfil</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.643  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.643  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.643  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.013</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>actualizarTareaConservaSuProyectoFechasYEstado</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.656  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.656  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.657  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>buscarComentarioDevuelveElContratoJsonCompleto</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.668  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.669  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.669  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.01</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>actualizarAsignacionConservaLasReferenciasAUsuarioYTarea</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.679  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.679  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.679  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.01</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>buscarUsuarioDevuelveLosDatosPublicosDelPerfil</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.690  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.690  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.690  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>buscarProyectoDevuelveElContratoJsonCompleto</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.701  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.701  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.702  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>buscarTareaDevuelveElContratoJsonCompleto</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.714  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.714  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.714  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.01</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ContratoJsonApiTest</className>
+          <testName>actualizarProyectoConservaTodosLosCamposEnviadosPorElCliente</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.723  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.723  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.723  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest</name>
+      <duration>0.017</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.017</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.006</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest</className>
+          <testName>proyectoNuloNoSeGuardaActualizaNiElimina</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest</className>
+          <testName>usuarioNuloNoSeGuardaActualizaNiElimina</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest</className>
+          <testName>tareaNulaNoSeGuardaActualizaNiElimina</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest</className>
+          <testName>asignacionNulaNoSeGuardaActualizaNiElimina</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest</className>
+          <testName>comentarioNuloNoSeGuardaActualizaNiElimina</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.ProyectosControllerTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.ProyectosControllerTest</name>
+      <duration>0.021</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.021</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>listarProyectosDevuelveLosRegistrosEncontrados</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.005</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>actualizarProyectoGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>listarProyectosSinRegistrosDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>buscarProyectoInexistenteDevuelveProyectoVacio</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>eliminarProyectoBorraYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>agregarProyectoGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.ProyectosControllerTest</className>
+          <testName>buscarProyectoExistenteDevuelveProyectoEncontrado</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</name>
+      <duration>0.571</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.571</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.247</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>actualizarPerfilConservaRolPersistidoAunqueElClienteEnvieOtro</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.151  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.151  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.151  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.027</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>filtrosSoloUsanLaReferenciaSolicitada</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.281  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.281  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.281  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.032</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>modelosConservanElContratoJsonDeRespuesta(String, String, String, Class)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.325  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.325  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.325  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>modelosConservanElContratoJsonDeRespuesta(String, String, String, Class)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.358  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.359  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.359  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>modelosConservanElContratoJsonDeRespuesta(String, String, String, Class)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.371  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.371  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.372  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>modelosConservanElContratoJsonDeRespuesta(String, String, String, Class)[4]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.385  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.385  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.385  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.013</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>modelosConservanElContratoJsonDeRespuesta(String, String, String, Class)[5]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.399  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.399  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.400  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.014</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>loginSoloConsultaPorCredencialesAunqueSeEnvieUnRol</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.414  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.414  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.414  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.013</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>actualizarUsuarioInexistenteNoCreaUnaCuenta</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.428  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.428  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.428  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>altaIgnoraIdImpuestoYCopiaSoloCamposPermitidos(String, String, String, Class)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.441  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.441  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.442  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.014</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>altaIgnoraIdImpuestoYCopiaSoloCamposPermitidos(String, String, String, Class)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.461  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.461  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.461  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.014</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>altaIgnoraIdImpuestoYCopiaSoloCamposPermitidos(String, String, String, Class)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.475  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.475  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.475  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>altaIgnoraIdImpuestoYCopiaSoloCamposPermitidos(String, String, String, Class)[4]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.490  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.490  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.490  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.017</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>altaIgnoraIdImpuestoYCopiaSoloCamposPermitidos(String, String, String, Class)[5]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.508  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.509  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.510  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>borrarSoloUsaElIdAunqueSeEnvienOtrosCampos(String, String, String, Class)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.524  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.524  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.525  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>borrarSoloUsaElIdAunqueSeEnvienOtrosCampos(String, String, String, Class)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.537  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.537  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.537  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>borrarSoloUsaElIdAunqueSeEnvienOtrosCampos(String, String, String, Class)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.549  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.550  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.550  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>borrarSoloUsaElIdAunqueSeEnvienOtrosCampos(String, String, String, Class)[4]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.571  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.571  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.572  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest</className>
+          <testName>borrarSoloUsaElIdAunqueSeEnvienOtrosCampos(String, String, String, Class)[5]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-30 01:35:08.586  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-30 01:35:08.586  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-30 01:35:08.586  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.TareasControllerTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.TareasControllerTest</name>
+      <duration>0.028</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.028</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.004</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>proyectoSinTareasDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.004</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>agregarTareaGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>buscarTareaExistenteDevuelveTareaEncontrada</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>actualizarTareaGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>buscarTareaInexistenteDevuelveTareaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>listarTareasDevuelveLosRegistrosEncontrados</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>obtenerTareasDeProyectoDevuelveSusTareas</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>eliminarTareaBorraYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.TareasControllerTest</className>
+          <testName>listarTareasSinRegistrosDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports/TEST-com.mx.cbtis.gestor.controller.UsuarioControllerTest.xml</file>
+      <name>com.mx.cbtis.gestor.controller.UsuarioControllerTest</name>
+      <duration>0.035</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.035</time>
+      <nodeId>146</nodeId>
+      <enclosingBlocks>
+        <string>142</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.007</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>actualizarUsuarioGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>buscarUsuarioInexistenteDevuelveUsuarioVacio</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>eliminarUsuarioBorraYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.005</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>loginSinCoincidenciaDevuelveUsuarioMarcador</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>listarUsuariosSinRegistrosDevuelveListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.001</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>buscarUsuarioExistenteDevuelveUsuarioEncontrado</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>agregarUsuarioGuardaYDevuelveUno</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.002</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>listarUsuariosDevuelveLosRegistrosEncontrados</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.gestor.controller.UsuarioControllerTest</className>
+          <testName>loginConCredencialesValidasDevuelveUsuarioEncontrado</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+  </suites>
+  <duration>8.197</duration>
+  <skipOldReports>false</skipOldReports>
+  <startTime>-1</startTime>
+  <stdioRetention>NONE</stdioRetention>
+  <keepTestNames>false</keepTestNames>
+  <keepProperties>false</keepProperties>
+</result>

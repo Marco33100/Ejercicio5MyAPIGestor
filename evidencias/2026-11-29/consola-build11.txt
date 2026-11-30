@@ -1,0 +1,796 @@
+Started by user admin
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/CompilarAPIJava21
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Tool Install)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Descargar proyecto)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/CompilarAPIJava21/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/Marco33100/Ejercicio5MyAPIGestor.git # timeout=10
+Using shallow fetch with depth 1
+Fetching upstream changes from https://github.com/Marco33100/Ejercicio5MyAPIGestor.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress --depth=1 -- https://github.com/Marco33100/Ejercicio5MyAPIGestor.git +refs/heads/main:refs/remotes/origin/main # timeout=30
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 908e91c1f4ce5a81afc72eb6eb394240fc37b412 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 908e91c1f4ce5a81afc72eb6eb394240fc37b412 # timeout=10
+Commit message: "docs: actualizar README para el despliegue en AWS EC2"
+ > git rev-list --no-walk 908e91c1f4ce5a81afc72eb6eb394240fc37b412 # timeout=10
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Ver Directorio)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ pwd
+/var/jenkins_home/workspace/CompilarAPIJava21
+[Pipeline] sh
++ ls -la
+total 108
+drwxr-xr-x 11 jenkins jenkins  4096 Nov 30 01:34 .
+drwxr-xr-x 10 jenkins jenkins  4096 Nov  6 18:48 ..
+-rw-r--r--  1 jenkins jenkins    37 Nov 30 01:18 .dockerignore
+drwxr-xr-x  8 jenkins jenkins  4096 Nov 30 01:34 .git
+-rw-r--r--  1 jenkins jenkins    40 Oct 21 05:49 .gitattributes
+drwxr-xr-x  3 jenkins jenkins  4096 Nov  6 18:44 .github
+-rw-r--r--  1 jenkins jenkins   137 Oct 21 23:41 .gitignore
+drwxr-xr-x  3 jenkins jenkins  4096 Oct 21 05:49 .mvn
+-rw-r--r--  1 jenkins jenkins   363 Nov 30 01:18 Dockerfile
+-rw-r--r--  1 jenkins jenkins  1082 Oct 21 05:49 HELP.md
+-rw-r--r--  1 jenkins jenkins  4615 Oct 21 23:41 Jenkinsfile
+-rw-r--r--  1 jenkins jenkins 10969 Nov 30 01:18 README.md
+drwxr-xr-x  4 jenkins jenkins  4096 Oct 28 19:57 database
+drwxr-xr-x  2 jenkins jenkins  4096 Nov  6 18:44 docs
+drwxr-xr-x  3 jenkins jenkins  4096 Nov  6 18:44 evidencias
+-rwxr-xr-x  1 jenkins jenkins 11290 Oct 21 05:49 mvnw
+-rw-r--r--  1 jenkins jenkins  7797 Nov 30 01:34 mvnw.cmd
+-rw-r--r--  1 jenkins jenkins  2633 Nov 30 01:18 pom.xml
+drwxr-xr-x  2 jenkins jenkins  4096 Nov 30 01:19 reportes
+drwxr-xr-x  4 jenkins jenkins  4096 Oct 21 05:49 src
+drwxr-xr-x 11 jenkins jenkins  4096 Nov 30 01:19 target
+[Pipeline] sh
++ cat pom.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.7.17</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.mx.cbtis</groupId>
+	<artifactId>Ejercicio5MyAPIGestor</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Ejercicio5MyAPIGestor</name>
+	<description>Proyecto My API Rest</description>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- Observabilidad: endpoints de salud y metricas en formato Prometheus -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.4</version>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.15</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>generate-coverage-report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.sonarsource.scanner.maven</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>5.5.0.6356</version>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verificar Java y Maven)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ java -version
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode)
+[Pipeline] sh
++ javac -version
+javac 21.0.12.1
+[Pipeline] sh
++ mvn -version
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: /var/jenkins_home/tools/hudson.tasks.Maven_MavenInstallation/Maven3
+Java version: 21.0.12.1, vendor: Eclipse Adoptium, runtime: /opt/java/openjdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build & Test)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/CompilarAPIJava21
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $DB_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ mvn --batch-mode --no-transfer-progress clean verify -Dsurefire.useFile=false
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.mx.cbtis:Ejercicio5MyAPIGestor >-----------------
+[INFO] Building Ejercicio5MyAPIGestor 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ Ejercicio5MyAPIGestor ---
+[INFO] Deleting /var/jenkins_home/workspace/CompilarAPIJava21/target
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (default) @ Ejercicio5MyAPIGestor ---
+[INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/var/jenkins_home/workspace/CompilarAPIJava21/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ Ejercicio5MyAPIGestor ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 1 resource
+[INFO] Copying 0 resource
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ Ejercicio5MyAPIGestor ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 27 source files to /var/jenkins_home/workspace/CompilarAPIJava21/target/classes
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ Ejercicio5MyAPIGestor ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/CompilarAPIJava21/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ Ejercicio5MyAPIGestor ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 11 source files to /var/jenkins_home/workspace/CompilarAPIJava21/target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ Ejercicio5MyAPIGestor ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests
+01:35:01.342 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+01:35:01.361 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+01:35:01.444 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+01:35:01.463 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests], using SpringBootContextLoader
+01:35:01.471 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests]: class path resource [com/mx/cbtis/gestor/Ejercicio5MyApiGestorApplicationTests-context.xml] does not exist
+01:35:01.471 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests]: class path resource [com/mx/cbtis/gestor/Ejercicio5MyApiGestorApplicationTestsContext.groovy] does not exist
+01:35:01.472 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+01:35:01.473 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests]: Ejercicio5MyApiGestorApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:35:01.552 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests]
+01:35:01.652 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [/var/jenkins_home/workspace/CompilarAPIJava21/target/classes/com/mx/cbtis/gestor/Ejercicio5MyApiGestorApplication.class]
+01:35:01.653 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplication for test class com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests
+01:35:01.820 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests]: using defaults.
+01:35:01.821 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+01:35:01.842 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@6c101cc1, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@7d0d91a1, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@7fb48179, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@201c3cda, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@4c86da0c, org.springframework.test.context.support.DirtiesContextTestExecutionListener@5d97caa4, org.springframework.test.context.transaction.TransactionalTestExecutionListener@6732726, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@474821de, org.springframework.test.context.event.EventPublishingTestExecutionListener@3d64c581, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@5ec5ea63, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@4190bc8a, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@47d023b7, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@5c83ae01, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@2d64c100, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@69d45cca]
+01:35:01.846 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@6f76c2cc testClass = Ejercicio5MyApiGestorApplicationTests, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@306f6f1d testClass = Ejercicio5MyApiGestorApplicationTests, locations = '{}', classes = '{class com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@29f0c4f2, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@6daf2337, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@1eaf1e62, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@1eb6e1c, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@59429fac, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@e383572], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.17)
+
+2026-11-30 01:35:02.196  INFO 1301 --- [           main] .g.Ejercicio5MyApiGestorApplicationTests : Starting Ejercicio5MyApiGestorApplicationTests using Java 21.0.12.1 on 4fdda96a8f16 with PID 1301 (started by jenkins in /var/jenkins_home/workspace/CompilarAPIJava21)
+2026-11-30 01:35:02.198  INFO 1301 --- [           main] .g.Ejercicio5MyApiGestorApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-11-30 01:35:03.167  INFO 1301 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 01:35:03.228  INFO 1301 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 5 JPA repository interfaces.
+2026-11-30 01:35:03.869  INFO 1301 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-30 01:35:03.928  INFO 1301 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-11-30 01:35:04.118  INFO 1301 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-11-30 01:35:04.284  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30 01:35:04.900  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30 01:35:04.990  INFO 1301 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-11-30 01:35:05.937  INFO 1301 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-11-30 01:35:05.947  INFO 1301 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 01:35:06.565  WARN 1301 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30 01:35:07.496  INFO 1301 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-11-30 01:35:07.533  INFO 1301 --- [           main] .g.Ejercicio5MyApiGestorApplicationTests : Started Ejercicio5MyApiGestorApplicationTests in 5.648 seconds (JVM running for 7.364)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.568 s -- in com.mx.cbtis.gestor.Ejercicio5MyApiGestorApplicationTests
+[INFO] Running com.mx.cbtis.gestor.controller.ComentariosControllerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.253 s -- in com.mx.cbtis.gestor.controller.ComentariosControllerTest
+[INFO] Running com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest
+2026-11-30 01:35:08.151  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.151  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.151  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.281  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.281  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.281  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.325  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.325  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.325  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.358  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.359  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.359  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.371  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.371  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.372  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.385  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.385  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.385  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.399  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.399  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.400  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.414  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.414  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.414  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.428  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.428  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.428  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.441  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.441  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.442  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30 01:35:08.461  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.461  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.461  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.475  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.475  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.475  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.490  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.490  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.490  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.508  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.509  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.510  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.524  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.524  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.525  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.537  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.537  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.537  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.549  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.550  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.550  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.571  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.571  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.572  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30 01:35:08.586  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.586  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.586  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.571 s -- in com.mx.cbtis.gestor.controller.SeguridadEntradasApiTest
+[INFO] Running com.mx.cbtis.gestor.controller.ContratoJsonApiTest
+2026-11-30 01:35:08.607  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.607  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.608  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.625  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.625  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.625  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.643  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.643  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.643  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.656  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.656  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.657  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.668  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.669  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.669  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.679  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.679  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.679  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.690  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.690  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.690  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.701  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.701  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.702  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30 01:35:08.714  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.714  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.714  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30 01:35:08.723  INFO 1301 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-30 01:35:08.723  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30 01:35:08.723  INFO 1301 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in com.mx.cbtis.gestor.controller.ContratoJsonApiTest
+[INFO] Running com.mx.cbtis.gestor.controller.ProyectosControllerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.mx.cbtis.gestor.controller.ProyectosControllerTest
+[INFO] Running com.mx.cbtis.gestor.controller.TareasControllerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.mx.cbtis.gestor.controller.TareasControllerTest
+[INFO] Running com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.mx.cbtis.gestor.controller.ControladoresEntradaNulaTest
+[INFO] Running com.mx.cbtis.gestor.controller.UsuarioControllerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.mx.cbtis.gestor.controller.UsuarioControllerTest
+[INFO] Running com.mx.cbtis.gestor.controller.AsignacionesControllerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.mx.cbtis.gestor.controller.AsignacionesControllerTest
+[INFO] Running com.mx.cbtis.gestor.Ejercicio5MyApiGestorMainTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.17)
+
+2026-11-30 01:35:08.901  INFO 1301 --- [           main] c.m.c.g.Ejercicio5MyApiGestorApplication : Starting Ejercicio5MyApiGestorApplication using Java 21.0.12.1 on 4fdda96a8f16 with PID 1301 (started by jenkins in /var/jenkins_home/workspace/CompilarAPIJava21)
+2026-11-30 01:35:08.901  INFO 1301 --- [           main] c.m.c.g.Ejercicio5MyApiGestorApplication : No active profile set, falling back to 1 default profile: "default"
+2026-11-30 01:35:09.042  INFO 1301 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 01:35:09.049  INFO 1301 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 5 JPA repository interfaces.
+2026-11-30 01:35:09.097  INFO 1301 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-30 01:35:09.100  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-30 01:35:09.118  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-30 01:35:09.118  INFO 1301 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.MySQL8Dialect
+2026-11-30 01:35:09.187  INFO 1301 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-11-30 01:35:09.187  INFO 1301 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 01:35:09.382  INFO 1301 --- [           main] c.m.c.g.Ejercicio5MyApiGestorApplication : Started Ejercicio5MyApiGestorApplication in 0.521 seconds (JVM running for 9.213)
+2026-11-30 01:35:09.388  INFO 1301 --- [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 01:35:09.389  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-11-30 01:35:09.406  INFO 1301 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.548 s -- in com.mx.cbtis.gestor.Ejercicio5MyApiGestorMainTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.2.2:jar (default-jar) @ Ejercicio5MyAPIGestor ---
+[INFO] Building jar: /var/jenkins_home/workspace/CompilarAPIJava21/target/Ejercicio5MyAPIGestor-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:2.7.17:repackage (repackage) @ Ejercicio5MyAPIGestor ---
+[INFO] Replacing main artifact with repackaged archive
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (generate-coverage-report) @ Ejercicio5MyAPIGestor ---
+[INFO] Loading execution data file /var/jenkins_home/workspace/CompilarAPIJava21/target/jacoco.exec
+[INFO] Analyzed bundle 'Ejercicio5MyAPIGestor' with 22 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.007 s
+[INFO] Finished at: 2026-11-30T01:35:10Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Publicar cobertura)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] recordCoverage
+[Coverage] Recording coverage results
+[Coverage] Creating parser for JaCoCo Coverage Reports
+[Coverage] Searching for all files in '/var/jenkins_home/workspace/CompilarAPIJava21' that match the pattern 'target/site/jacoco/jacoco.xml'
+[Coverage] Traversing of symbolic links: enabled
+[Coverage] -> found 1 file
+[Coverage] Successfully parsed file '/var/jenkins_home/workspace/CompilarAPIJava21/target/site/jacoco/jacoco.xml'
+[Coverage] Module Coverage: 100.00% (1/1)
+[Coverage] Package Coverage: 100.00% (4/4)
+[Coverage] File Coverage: 100.00% (22/22)
+[Coverage] Class Coverage: 100.00% (22/22)
+[Coverage] Method Coverage: 100.00% (114/114)
+[Coverage] Line Coverage: 100.00% (296/296)
+[Coverage] Branch Coverage: 100.00% (44/44)
+[Coverage] Instruction Coverage: 100.00% (1047/1047)
+[Coverage] Lines of Code: 296
+[Coverage] Cyclomatic Complexity: 136
+[Coverage] Successfully processed file 'target/site/jacoco/jacoco.xml'
+[Coverage] Resolving source code files...
+[Coverage] Searching for source code files in '/var/jenkins_home/workspace/CompilarAPIJava21/src/main/java'
+[Coverage] -> resolved absolute paths for all 27 source files
+[Coverage] Making paths of 27 source code files relative to workspace root...
+[Checks API] No suitable checks publisher found.
+[Coverage] Obtaining result action of reference build
+[Coverage] Reference build recorder is not configured
+[Coverage] -> Found no reference build
+[Coverage] No quality gates have been set - skipping
+[Coverage] Executing source code painting...
+[Coverage] Painting 27 source files on agent
+[Coverage] -> finished painting successfully
+[Coverage] -> zipping sources from folder '/var/jenkins_home/workspace/CompilarAPIJava21/coverage-sources-.tmp4799090531453786784/coverage' as '/var/jenkins_home/workspace/CompilarAPIJava21/coverage-sources-coverage.zip'
+[Coverage] -> deleted temporary source folder '/var/jenkins_home/workspace/CompilarAPIJava21/coverage-sources-.tmp4799090531453786784'
+[Coverage] Copying painted sources from agent to build folder
+[Coverage] -> extracting...
+[Coverage] -> done
+[Coverage] Deleting source code files of build #10
+[Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withSonarQubeEnv
+Injecting SonarQube environment variables using the configuration: SonarServer
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/CompilarAPIJava21
+[Pipeline] {
+[Pipeline] sh
++ set +x
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.mx.cbtis:Ejercicio5MyAPIGestor >-----------------
+[INFO] Building Ejercicio5MyAPIGestor 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.5.0.6356:sonar (default-cli) @ Ejercicio5MyAPIGestor ---
+[INFO] Java 21.0.12.1 Eclipse Adoptium (64-bit)
+[INFO] Linux 6.6.87.2-microsoft-standard-WSL2 (amd64)
+[WARNING] Both 'sonar.login' and 'sonar.token' (or the 'SONAR_TOKEN' env variable) are set, but only the latter will be used.
+[INFO] Communicating with SonarQube Community Build 26.10.0.133078
+[WARNING] Use of 'sonar.login' property has been deprecated in favor of 'sonar.token' (or the env variable alternative 'SONAR_TOKEN'). Please use the latter when passing a token.
+[INFO] JRE provisioning: os[linux], arch[x86_64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.12.1 Eclipse Adoptium (64-bit)
+[WARNING] Ignoring property 'sonar.host.url' from env variable 'SONARQUBE_SCANNER_PARAMS' because it is already defined
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=149ms
+[INFO] Server id: 147B411E-AaFgm1_QCDnMWVkrHk0P
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=20ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=10ms
+[INFO] Load project settings for component key: 'Ejercicio5MyAPIGestor'
+[INFO] Load project settings for component key: 'Ejercicio5MyAPIGestor' (done) | time=32ms
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=14ms
+[INFO] Project key: Ejercicio5MyAPIGestor
+[INFO] Base dir: /var/jenkins_home/workspace/CompilarAPIJava21
+[INFO] Working dir: /var/jenkins_home/workspace/CompilarAPIJava21/target/sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=67ms
+[INFO] Auto-configuring with CI 'Jenkins'
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=235ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (1.5 kB) | time=24ms
+[WARNING] The property 'sonar.login' is deprecated and will be removed in the future. Please use the 'sonar.token' property instead when passing a token.
+[INFO] Preprocessing files...
+[INFO] 2 languages detected in 45 preprocessed files (done) | time=96ms
+[INFO] 0 files ignored because of scm ignore settings
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=10ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=136ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO] 45 files indexed (done) | time=12ms
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module Ejercicio5MyAPIGestor
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=30ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=3ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 27 Main java source files with batch size 154 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 27 files.
+[INFO] Using ECJ batch to parse 11 Test java source files with batch size 154 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 11 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=2005ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=38ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] There are no files to be analyzed for the Java language
+[INFO] Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] There are no files to be analyzed for the Docker language
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=3ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [/var/jenkins_home/workspace/CompilarAPIJava21/target/surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=65ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=136ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 12
+[INFO] Using 12 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[INFO] Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO] Starting the text and secrets analysis
+[INFO] 39 source files to be analyzed for the text and secrets analysis
+[INFO] 39/39 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=510ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=1ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=2ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=0ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=25ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher SCM provider for this project is: git
+[INFO] SCM Publisher 39 source files to be analyzed
+[WARNING] Shallow clone detected, no blame information will be provided. You can convert to non-shallow with 'git fetch --unshallow'.
+[INFO] SCM Publisher 0/39 source files have been analyzed (done) | time=4ms
+[WARNING] Missing blame information for the following files:
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/ComentariosSolicitud.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/Ejercicio5MyApiGestorMainTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/UsuarioId.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/repository/AsignacionesRepository.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/ComentariosId.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/repository/ComentariosRepository.java
+[WARNING]   * pom.xml
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/repository/UsuarioRepository.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/controller/ProyectosController.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/TareasControllerTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/TareasSolicitud.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/modelo/Comentarios.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/AsignacionesId.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/ProyectosSolicitud.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/ProyectosId.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/ComentariosControllerTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/controller/ComentariosController.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/ContratoJsonApiTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/controller/UsuarioController.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/Ejercicio5MyApiGestorApplicationTests.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/Ejercicio5MyApiGestorApplication.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/repository/ProtectosRepository.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/modelo/Usuario.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/modelo/Asignaciones.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/modelo/Tareas.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/modelo/Proyectos.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/SolicitudesFixture.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/repository/TareasRepository.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/ControladoresEntradaNulaTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/controller/AsignacionesController.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/SeguridadEntradasApiTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/TareasId.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/LoginSolicitud.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/AsignacionesControllerTest.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/ProyectosControllerTest.java
+[WARNING]   * src/test/java/com/mx/cbtis/gestor/controller/UsuarioControllerTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/UsuarioSolicitud.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/controller/TareasController.java
+[WARNING]   * src/main/java/com/mx/cbtis/gestor/dto/AsignacionesSolicitud.java
+[WARNING] This may lead to missing/broken features in SonarQube
+[INFO] CPD Executor 17 files had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 10 files
+[INFO] CPD Executor CPD calculation finished (done) | time=9ms
+[INFO] SCM revision ID '908e91c1f4ce5a81afc72eb6eb394240fc37b412'
+[INFO] Analysis report generated in 70ms, dir size=306.4 kB
+[INFO] Analysis report compressed in 59ms, zip size=105.5 kB
+[INFO] Analysis report uploaded in 76ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://host.docker.internal:9000/dashboard?id=Ejercicio5MyAPIGestor
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://host.docker.internal:9000/api/ce/task?id=918831c3-b8aa-47a1-bb26-24c7e57e2e0f
+[INFO] Analysis total time: 8.354 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.794 s
+[INFO] Finished at: 2026-11-30T01:35:25Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scan (SAST) - Semgrep)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/CompilarAPIJava21
+[Pipeline] {
+[Pipeline] sh
++ mkdir -p reportes
++ rm -f reportes/semgrep.json
++ /var/jenkins_home/tools/semgrep-1.181.0/bin/semgrep scan --config=auto --json --output=reportes/semgrep.json --exclude=evidencias .
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 51 files tracked by git with 1074 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      48      51          Community    1074                                                                
+  java            118      27                                                                                           
+  yaml             35       1                                                                                           
+  dockerfile        6       1                                                                                           
+  bash              4       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 208
+ • Targets scanned: 51
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 85
+   ◦ Files matching .semgrepignore patterns: 12
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 208 rules on 51 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Recording fingerprints
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] fileExists
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
