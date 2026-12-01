@@ -46,7 +46,7 @@ La API corre en una VM EC2 (Ubuntu 24.04, `us-east-2`) junto con el cliente, MyS
 - La API solo se publica en `127.0.0.1:8081` de la VM: **no es accesible desde Internet**. Solo el cliente la consume, por la red interna de Compose (`http://api:8081`).
 - `MANAGEMENT_SERVER_PORT=9091` publica las métricas de Actuator solo en la red interna, para Prometheus.
 
-El build Docker omite la ejecución de pruebas porque las pruebas de integración de la API requieren una base MySQL disponible; las pruebas corren en Jenkins. Para desplegar una nueva versión: haz merge a `main` y ejecuta `.\iac.ps1 deploy` en Ejercicio5Infra. Jenkins no despliega a AWS.
+El build Docker omite la ejecución de pruebas porque las pruebas de integración de la API requieren una base MySQL disponible; las pruebas corren en GitHub Actions. Para desplegar una nueva versión: haz merge a `main` y ejecuta `.\iac.ps1 deploy` en Ejercicio5Infra. El CI (GitHub Actions) no despliega a AWS.
 
 ## Pruebas y cobertura
 
@@ -58,9 +58,15 @@ Las pruebas comprueban controladores, contratos HTTP y JSON, entradas nulas, IDs
 
 Consulta el [detalle de cobertura](docs/cobertura-100.md).
 
-## Jenkins
+## Integración continua en GitHub Actions
 
-Configura las herramientas `JDK21` con ruta `/opt/java/openjdk` y `Maven3` con versión 3.9.11. Crea el trabajo **CompilarAPIJava21**, selecciona **Pipeline script** y pega el [Jenkinsfile](Jenkinsfile) completo. Activa **Use Groovy Sandbox**. El pipeline descarga `main`, muestra el POM y las versiones y ejecuta `clean verify` con `steps { dir('.') { sh ... } }`.
+El flujo [.github/workflows/ci.yml](.github/workflows/ci.yml) se ejecuta en la nube de GitHub en cada push a `main`, en cada Pull Request y a demanda (*Run workflow*). Con Java 21 (Temurin) y un servicio MySQL 8.4 desechable en el runner, compila y prueba con `mvn clean verify` (Surefire y JaCoCo), analiza con **SonarQube Cloud** (organización `marco33100`, proyecto `Marco33100_Ejercicio5MyAPIGestor`, token en el secreto `SONAR_TOKEN`) y escanea con Semgrep 1.181.0, excluyendo `evidencias/`. Publica como artefactos los resultados de pruebas, la cobertura y `reportes/semgrep.json`. Las acciones están fijadas a un commit SHA.
+
+Resultado del 1 de diciembre de 2026: flujo en **success**, 77 pruebas, SonarQube Cloud con Quality Gate **Passed**, 0 issues abiertos, 100 % de cobertura y 0.0 % de duplicación. El primer escaneo detectó 4 avisos en el propio `ci.yml` (acciones sin fijar a un SHA); el [reporte original](evidencias/2026-12-01/semgrep-actions-antes.json) se conserva y los avisos se corrigieron (ver [ORIGEN](evidencias/2026-12-01/ORIGEN.txt)). El CI no despliega a AWS.
+
+## Jenkins (histórico, unidades I y II)
+
+Jenkins se usó como CI local antes de pasar a GitHub Actions y se conserva como evidencia histórica. Configura las herramientas `JDK21` con ruta `/opt/java/openjdk` y `Maven3` con versión 3.9.11. Crea el trabajo **CompilarAPIJava21**, selecciona **Pipeline script** y pega el [Jenkinsfile](Jenkinsfile) completo. Activa **Use Groovy Sandbox**. El pipeline descarga `main`, muestra el POM y las versiones y ejecuta `clean verify` con `steps { dir('.') { sh ... } }`.
 
 El trabajo obtiene `DB_USER` y `DB_PASSWORD` de la credencial `mysql-ci`; utiliza `dbgestor_ci` en `mysql-java21-ci:3306`. Jenkins y MySQL comparten la red `jenkins-java21-ci`. Publica JUnit y Coverage, envía SonarQube con la clave `Ejercicio5MyAPIGestor` y archiva `reportes/semgrep.json`. El escaneo excluye `evidencias/`, que solo contiene reportes conservados. Requiere la instalación `SonarServer` con su token y Semgrep 1.181.0 instalado en el agente.
 
