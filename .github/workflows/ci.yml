@@ -13,20 +13,18 @@ jobs:
       mysql:
         image: mysql:8.4
         env:
-          MYSQL_ROOT_PASSWORD: ci-root
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"   # base desechable del runner, sin credenciales
           MYSQL_DATABASE: dbgestor_ci
-          MYSQL_USER: ci
-          MYSQL_PASSWORD: ci-pass   # base desechable del runner, no es un secreto real
         ports: ["3306:3306"]
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-root"
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
           --health-interval=5s --health-timeout=5s --health-retries=20
     env:
       DB_HOST: 127.0.0.1
       DB_PORT: "3306"
       DB_NAME: dbgestor_ci
-      DB_USER: ci
-      DB_PASSWORD: ci-pass
+      DB_USER: root
+      DB_PASSWORD: ""
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +61,7 @@ jobs:
 
       - name: Semgrep (SAST)
         run: |
-          pip install --quiet semgrep==1.181.0
+          pip install --quiet --only-binary :all: semgrep==1.181.0
           mkdir -p reportes
           semgrep scan --config=auto --json --output=reportes/semgrep.json --exclude='evidencias' .
 
