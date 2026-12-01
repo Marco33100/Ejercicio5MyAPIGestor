@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root
+          MYSQL_DATABASE: dbgestor_ci
+          MYSQL_USER: ci
+          MYSQL_PASSWORD: ci-pass   # base desechable del runner, no es un secreto real
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-root"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_NAME: dbgestor_ci
+      DB_USER: ci
+      DB_PASSWORD: ci-pass
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # SonarCloud necesita el historial completo (autoría)
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Compilar, probar y medir cobertura (JaCoCo)
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Publicar resultados de pruebas y cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruebas-y-cobertura
+          path: |
+            target/surefire-reports/*.xml
+            target/site/jacoco/
+
+      - name: SonarCloud
+        if: env.SONAR_TOKEN != ''
+        run: >
+          mvn --batch-mode --no-transfer-progress
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'marco33100' }}
+          -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY || 'Marco33100_Ejercicio5MyAPIGestor' }}
+          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+
+      - name: Semgrep (SAST)
+        run: |
+          pip install --quiet semgrep==1.181.0
+          mkdir -p reportes
+          semgrep scan --config=auto --json --output=reportes/semgrep.json --exclude='evidencias' .
+
+      - name: Publicar reporte de Semgrep
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep
+          path: reportes/semgrep.json
