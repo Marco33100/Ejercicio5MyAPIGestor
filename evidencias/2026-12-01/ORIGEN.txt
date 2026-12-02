@@ -1,3 +1,5 @@
 semgrep-actions-antes.json: artefacto "semgrep" del primer flujo de GitHub Actions de la API (01/12/2026).
 Contiene 4 avisos github-actions-mutable-action-tag en .github/workflows/ci.yml (acciones con etiqueta @v4).
 Se corrigieron fijando las acciones a un commit SHA (commit a097c07) y despues actualizandolas (901c955).
+semgrep-actions-despues.json: artefacto "semgrep" del flujo de GitHub Actions de la API despues de fijar las acciones a SHA (01/12/2026).
+results: [] (0 hallazgos).
